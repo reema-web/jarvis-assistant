@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d14;
+  color: #e8f1ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px;
+  border-bottom: 1px solid #26364a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  color: #54baff;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.status {
+  color: #55d99b;
+  font-size: 12px;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 25px;
+}
+
+.circle {
+  width: 150px;
+  height: 150px;
+  margin: 45px auto;
+  border-radius: 50%;
+  border: 2px solid #42baff;
+  box-shadow: 0 0 35px #0878b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #65caff;
+  font-size: 28px;
+}
+
+#messages {
+  min-height: 180px;
+  padding: 15px;
+  line-height: 1.6;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #34516c;
+  background: #121d2a;
+  color: white;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #168bd0;
+  color: white;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #66798e;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>J.A.R.V.I.S</h1>
+  <span class="status">● ONLINE</span>
+</header>
+
+<main>
+
+  <div class="circle">J.A.R.V.I.S</div>
+
+  <div id="messages">
+    <p><strong>JARVIS:</strong> Interface initialized. 
+    Awaiting AI connection.</p>
+  </div>
+
+  <div class="input-area">
+    <input id="message" 
+      placeholder="Talk to JARVIS..." />
+    <button onclick="sendMessage()">SEND</button>
+  </div>
+
+</main>
+
+<footer>
+  PERSONAL AI ASSISTANT · VERSION 0.1
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const messages = document.getElementById("messages");
+
+  if (!input.value.trim()) return;
+
+  const p = document.createElement("p");
+  p.textContent = "YOU: " + input.value;
+  messages.appendChild(p);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
